@@ -251,8 +251,8 @@ public sealed class MainViewModel : ObservableObject
 
     private static readonly string AppVersion =
         System.Reflection.Assembly.GetExecutingAssembly().GetName().Version is { } v
-            ? $"V{v.Major}.{v.Minor}"
-            : "V1.3";
+            ? (v.Build > 0 ? $"V{v.Major}.{v.Minor}.{v.Build}" : $"V{v.Major}.{v.Minor}")
+            : "V1.3.2";
 
     public string VersionText => AppVersion;
 
