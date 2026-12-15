@@ -1,0 +1,10 @@
+bin/
+obj/
+tools/
+dist/
+.work/
+.vs/
+*.user
+*.suo
+*.zip
+*.log

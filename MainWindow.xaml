@@ -1,0 +1,436 @@
+﻿<Window x:Class="ZofflineCompanionPatcher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zwift Companion 离线补丁工具"
+        Icon="Assets/app.ico"
+        Width="1304" Height="900" MinWidth="1000" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextBrush}"
+        FontFamily="{StaticResource UiFont}"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        WindowStyle="None"
+        ResizeMode="CanResize">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="46" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="#000000" BorderThickness="1" Background="{StaticResource BgBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <!-- ==================== 标题栏 ==================== -->
+            <Grid Grid.Row="0" Background="{StaticResource SurfaceBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <Image Width="26" Height="26" Source="Assets/app-mark.png" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock Text="Zwift Companion 离线补丁工具" Margin="10,0,0,0" VerticalAlignment="Center"
+                               FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                    <Border Background="{StaticResource AccentBrush}" CornerRadius="4" Padding="6,1,6,1"
+                            Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="浅墨殇影" FontSize="9.5" FontWeight="SemiBold" Foreground="#FFFFFF" />
+                    </Border>
+                    <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="5" Padding="6,1,6,1"
+                            Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding VersionText}" FontSize="10" Foreground="{StaticResource AccentBrush}" />
+                    </Border>
+                    <TextBlock Text="为 zwift-offline 一键生成已打补丁的 Companion APK"
+                               Margin="12,0,0,0" VerticalAlignment="Center" Style="{StaticResource Tag}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,6,0"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button Content="—" Style="{StaticResource ChromeButton}" Click="Minimize_Click" />
+                    <Button Content="□" Style="{StaticResource ChromeButton}" Click="Maximize_Click" />
+                    <Button Content="✕" Style="{StaticResource ChromeButton}" Click="Close_Click" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ==================== 主体 ==================== -->
+            <Grid Grid.Row="1" Margin="16,14,16,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="428" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 左栏 -->
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,0,4,0">
+
+                            <!-- 工具链 -->
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource AccentBrush}"
+                                                    Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="工具链" Style="{StaticResource H2}" />
+                                        </StackPanel>
+                                        <Button Content="准备 / 修复" Style="{StaticResource GhostSmall}" HorizontalAlignment="Right"
+                                                Command="{Binding PrepareToolsCommand}" />
+                                    </Grid>
+
+                                    <ItemsControl ItemsSource="{Binding Tools}" Margin="0,9,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="16" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Ellipse x:Name="dot" Width="7" Height="7" Fill="{StaticResource MutedBrush}"
+                                                             VerticalAlignment="Center" HorizontalAlignment="Left" />
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" FontSize="11.5" Width="150" />
+                                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Sub}" VerticalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis" MaxWidth="230" />
+                                                    </StackPanel>
+                                                </Grid>
+                                                <DataTemplate.Triggers>
+                                                    <DataTrigger Binding="{Binding Ready}" Value="True">
+                                                        <Setter TargetName="dot" Property="Fill" Value="{StaticResource SuccessBrush}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Ready}" Value="False">
+                                                        <Setter TargetName="dot" Property="Fill" Value="{StaticResource DangerBrush}" />
+                                                    </DataTrigger>
+                                                </DataTemplate.Triggers>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock Text="{Binding ToolSummary}" Style="{StaticResource Sub}" Margin="0,8,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 设备 / 数据源 -->
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource AccentBrush}"
+                                                Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="设备与数据源" Style="{StaticResource H2}" />
+                                    </StackPanel>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox Height="34" ItemsSource="{Binding Devices}"
+                                                  SelectedItem="{Binding SelectedDevice, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Display}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <Button Grid.Column="1" Content="刷新" Style="{StaticResource GhostButton}" Height="34"
+                                                Margin="8,0,0,0" Command="{Binding RefreshDevicesCommand}" />
+                                    </Grid>
+                                    <TextBlock Style="{StaticResource Tag}" Margin="0,6,0,0"
+                                               Text="USB 连接手机 → 开发者选项打开 USB 调试 → 手机端允许调试授权" />
+
+                                    <StackPanel Margin="0,10,0,0">
+                                        <RadioButton GroupName="datasource" Content="从已连接设备直接提取（推荐）"
+                                                     IsChecked="{Binding FromDevice, Mode=TwoWay}" />
+                                        <RadioButton GroupName="datasource" Content="使用本地 APK 文件"
+                                                     IsChecked="{Binding UseLocalApk, Mode=TwoWay}" />
+                                    </StackPanel>
+
+                                    <Grid Margin="0,6,0,0" IsEnabled="{Binding UseLocalApk}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding LocalApkPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 ToolTip="选择已从手机导出的 Zwift Companion APK" />
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostButton}" Height="32"
+                                                Margin="8,0,0,0" Command="{Binding BrowseApkCommand}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="包名" Style="{StaticResource Tag}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <TextBox Grid.Column="1" Height="30" FontSize="11.5"
+                                                 Text="{Binding BundleId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 补丁选项 -->
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource AccentBrush}"
+                                                Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="补丁选项" Style="{StaticResource H2}" />
+                                    </StackPanel>
+
+                                    <CheckBox Margin="0,9,0,2"
+                                              Content="启用离屏骑行视图（react_native_fitness_view → true）"
+                                              IsChecked="{Binding PatchFitnessView, Mode=TwoWay}" />
+                                    <CheckBox Content="保留中间文件（反编译目录，便于排查）"
+                                              IsChecked="{Binding KeepIntermediate, Mode=TwoWay}" />
+
+                                    <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,8,0,6" />
+
+                                    <CheckBox Content="完成后自动安装到设备（adb install）"
+                                              IsChecked="{Binding AutoInstall, Mode=TwoWay}" />
+                                    <CheckBox Content="安装前先卸载原版（签名不同时必须，会清除应用数据）"
+                                              IsChecked="{Binding UninstallFirst, Mode=TwoWay}"
+                                              IsEnabled="{Binding AutoInstall}" />
+
+                                    <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,8,0,6" />
+
+                                    <Grid>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,120,0">
+                                            <TextBlock Text="注入证书" Style="{StaticResource Body}" FontSize="11.5" />
+                                            <TextBlock Text="{Binding CertDisplay}" Style="{StaticResource Tag}" Margin="0,2,0,0"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <Button Content="选择" Style="{StaticResource GhostSmall}" Command="{Binding BrowseCertCommand}" />
+                                            <Button Content="默认" Style="{StaticResource GhostSmall}" Margin="6,0,0,0"
+                                                    Command="{Binding ResetCertCommand}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 输出 -->
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource AccentBrush}"
+                                                    Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="输出目录" Style="{StaticResource H2}" />
+                                        </StackPanel>
+                                        <Button Content="打开" Style="{StaticResource GhostSmall}" HorizontalAlignment="Right"
+                                                Command="{Binding OpenOutputCommand}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Height="32" FontSize="11.5"
+                                                 Text="{Binding OutputDir, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                        <Button Grid.Column="1" Content="浏览" Style="{StaticResource GhostButton}" Height="32"
+                                                Margin="8,0,0,0" Command="{Binding BrowseOutputCommand}" />
+                                    </Grid>
+                                    <TextBlock Style="{StaticResource Tag}" Margin="0,6,0,0"
+                                               Text="产物：zca-patched-版本-时间.apk，并保留 zca-patched.apk 副本" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- hosts.txt -->
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource BorderStrongBrush}"
+                                                Margin="0,0,8,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="附加：生成 hosts.txt" Style="{StaticResource H2}" />
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource Sub}" Margin="0,7,0,0"
+                                               Text="给 zwift-offline 的 Virtual Hosts 使用，映射 us-or-rly101.zwift.com 与 secure.zwift.com（不要包含 cdn.zwift.com）。" />
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding ZofflineIp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 ToolTip="zoffline 服务器的局域网 IP，例如 192.168.1.100" />
+                                        <Button Grid.Column="1" Content="生成" Style="{StaticResource GhostButton}" Height="32"
+                                                Margin="8,0,0,0" Command="{Binding GenerateHostsCommand}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- 固定操作区 -->
+                    <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,10,0,0">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Content="开始一键打补丁" Style="{StaticResource PrimaryButton}" Command="{Binding StartPatchCommand}" />
+                                <Button Grid.Column="1" Content="取消" Style="{StaticResource GhostButton}" Height="44" Width="66"
+                                        Margin="8,0,0,0" Command="{Binding CancelCommand}" />
+                            </Grid>
+                            <ProgressBar Margin="0,11,0,0" Height="4" Maximum="100" Value="{Binding ProgressValue}"
+                                         IsIndeterminate="{Binding IsProgressIndeterminate}" />
+                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource Sub}" Margin="0,7,0,0"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 右栏 -->
+                <Grid Grid.Column="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                        <StackPanel>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource AccentBrush}"
+                                            Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="执行步骤" Style="{StaticResource H2}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="安装已有产物" Style="{StaticResource GhostSmall}" Margin="0,0,6,0"
+                                            Command="{Binding InstallOutputCommand}" />
+                                    <Button Content="清空日志" Style="{StaticResource GhostSmall}" Command="{Binding ClearLogCommand}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <ItemsControl ItemsSource="{Binding Steps}" Margin="0,10,0,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="chip" Background="{StaticResource SurfaceAltBrush}" CornerRadius="8"
+                                                BorderBrush="Transparent" BorderThickness="1" Padding="9,6" Margin="0,0,6,6">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock x:Name="num" Text="{Binding Number}" FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="10.5" Foreground="{StaticResource MutedBrush}"
+                                                           VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                <TextBlock x:Name="title" Text="{Binding Title}" FontSize="11.5"
+                                                           Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                <Setter TargetName="chip" Property="Background" Value="{StaticResource AccentSoftBrush}" />
+                                                <Setter TargetName="chip" Property="BorderBrush" Value="#16405C" />
+                                                <Setter TargetName="num" Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                                <Setter TargetName="title" Property="Foreground" Value="{StaticResource TextBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsDone}" Value="True">
+                                                <Setter TargetName="num" Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                                <Setter TargetName="title" Property="Foreground" Value="{StaticResource TextBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                                <Setter TargetName="num" Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                                <Setter TargetName="title" Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsSkipped}" Value="True">
+                                                <Setter TargetName="title" Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                                <Setter TargetName="num" Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Grid Margin="14,12,14,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="3" Height="12" CornerRadius="2" Background="{StaticResource AccentBrush}"
+                                            Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="运行日志" Style="{StaticResource H2}" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="复制" Style="{StaticResource GhostSmall}" Command="{Binding CopyLogCommand}" />
+                                    <Button Content="工具目录" Style="{StaticResource GhostSmall}" Margin="6,0,0,0"
+                                            Command="{Binding OpenToolsCommand}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Border Grid.Row="1" Background="#080D12" CornerRadius="0,0,11,11" Padding="12,8,6,8">
+                                <ListBox x:Name="LogList" ItemsSource="{Binding Logs}" Background="Transparent" BorderThickness="0"
+                                         Foreground="{StaticResource TextBrush}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="Focusable" Value="False" />
+                                            <Setter Property="Padding" Value="0" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                        <ContentPresenter />
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,1.5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="58" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding TimeText}" FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="10.5" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap"
+                                                           FontSize="12" FontFamily="{StaticResource UiFont}"
+                                                           Foreground="{Binding Level, Converter={StaticResource LogLevelBrush}}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ==================== 状态栏 ==================== -->
+            <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0" Padding="16,0">
+                <Grid>
+                    <TextBlock Style="{StaticResource Tag}" VerticalAlignment="Center"
+                               Text="Zwift 是 Zwift, Inc. 的商标，本工具与其无任何关联；补丁仅供 zwift-offline 自建服务器使用。" />
+                    <TextBlock Style="{StaticResource Tag}" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <Run Text="zoffline companion patcher · " /><Run Text="{Binding VersionText, Mode=OneWay}" />
+                    </TextBlock>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
+
+
+
