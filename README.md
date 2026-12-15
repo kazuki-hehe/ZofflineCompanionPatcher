@@ -1,5 +1,21 @@
 # Zwift Companion 离线补丁工具（ZofflineCompanionPatcher）
 
+仓库：https://github.com/kazuki-hehe/ZofflineCompanionPatcher
+
+从源码构建（需要 .NET 8 SDK）：
+
+```powershell
+git clone https://github.com/kazuki-hehe/ZofflineCompanionPatcher.git
+cd ZofflineCompanionPatcher
+dotnet build -c Release
+# 单文件便携版：
+dotnet publish -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true -o dist
+```
+
+`Assets\apktool.jar`（15 MB）已随仓库提交，构建后会自动内嵌进 exe，因此程序在完全离线的机器上也能反编译/回编译。图标源图为 `Assets\source-icon.png`，重新生成 ICO 执行 `scripts\build-ico.ps1`（需 Windows PowerShell 5.1，因依赖 System.Drawing）。
+
 用 C# + WPF（.NET 8）写的 Windows 桌面程序，把 [fatsbrown/zoffline-companion](https://github.com/fatsbrown/zoffline-companion) 的 `patch-zca.ps1` 流程打包成一次点击：
 
 ```
