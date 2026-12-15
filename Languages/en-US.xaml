@@ -1,0 +1,104 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="L.AppTitle">Zwift Companion Patcher</sys:String>
+    <sys:String x:Key="L.Tagline">One-click patched Companion APK for zwift-offline</sys:String>
+    <sys:String x:Key="L.Author">浅墨殇影</sys:String>
+    <sys:String x:Key="L.Language">Language</sys:String>
+
+    <sys:String x:Key="L.Tools">Toolchain</sys:String>
+    <sys:String x:Key="L.PrepareRepair">Prepare / Repair</sys:String>
+    <sys:String x:Key="L.ToolsReady">Toolchain ready</sys:String>
+    <sys:String x:Key="L.ToolsIncomplete">Toolchain incomplete</sys:String>
+    <sys:String x:Key="L.ToolJava">Java Runtime</sys:String>
+    <sys:String x:Key="L.ToolJavaHint">Apktool and apk-mitm need a JRE; Temurin 17 can be downloaded automatically</sys:String>
+    <sys:String x:Key="L.ToolApktoolHint">Decompile / rebuild APK</sys:String>
+    <sys:String x:Key="L.ToolNode">Node.js</sys:String>
+    <sys:String x:Key="L.ToolNodeHint">Runtime for apk-mitm</sys:String>
+    <sys:String x:Key="L.ToolApkMitmHint">Remove pinning + inject self-signed cert</sys:String>
+    <sys:String x:Key="L.ToolAdb">Android Platform-Tools</sys:String>
+    <sys:String x:Key="L.ToolAdbHint">Read device, install APK</sys:String>
+    <sys:String x:Key="L.JavaMissing">Java not found (Apktool / apk-mitm need JRE 8+)</sys:String>
+    <sys:String x:Key="L.Found">Found</sys:String>
+    <sys:String x:Key="L.NotDownloaded">Not downloaded</sys:String>
+    <sys:String x:Key="L.ApktoolMismatch">Apktool (version mismatch, will update to {0})</sys:String>
+    <sys:String x:Key="L.NodeMissing">Node.js not found</sys:String>
+    <sys:String x:Key="L.NotInstalled">Not installed</sys:String>
+    <sys:String x:Key="L.AdbMissing">adb not found</sys:String>
+
+    <sys:String x:Key="L.Device">Device &amp; source</sys:String>
+    <sys:String x:Key="L.Refresh">Refresh</sys:String>
+    <sys:String x:Key="L.DeviceHint">USB connect the phone → enable USB debugging → allow the prompt on the phone</sys:String>
+    <sys:String x:Key="L.FromDevice">Pull from connected device (recommended)</sys:String>
+    <sys:String x:Key="L.UseLocalApk">Use a local APK file</sys:String>
+    <sys:String x:Key="L.Browse">Browse</sys:String>
+    <sys:String x:Key="L.LocalApkTip">Pick a Zwift Companion APK already exported from the phone</sys:String>
+    <sys:String x:Key="L.BundleId">Package</sys:String>
+
+    <sys:String x:Key="L.Patch">Patch options</sys:String>
+    <sys:String x:Key="L.PatchFitness">Enable off-screen riding view (react_native_fitness_view → true)</sys:String>
+    <sys:String x:Key="L.PatchKeepIntermediate">Keep intermediate files (decoded folder, for debugging)</sys:String>
+    <sys:String x:Key="L.PatchAutoInstall">Install to device when done (adb install)</sys:String>
+    <sys:String x:Key="L.PatchUninstall">Uninstall the original first (required for a different signature; clears app data)</sys:String>
+    <sys:String x:Key="L.PatchCert">Injected certificate</sys:String>
+    <sys:String x:Key="L.Choose">Choose</sys:String>
+    <sys:String x:Key="L.Default">Default</sys:String>
+    <sys:String x:Key="L.CertBuiltin">Built-in cert-zwift-com.pem (*.zwift.com self-signed)</sys:String>
+
+    <sys:String x:Key="L.Output">Output folder</sys:String>
+    <sys:String x:Key="L.Open">Open</sys:String>
+    <sys:String x:Key="L.OutputHint">Output: zca-patched-version-time.apk, plus a zca-patched.apk copy</sys:String>
+
+    <sys:String x:Key="L.Hosts">Extra: generate hosts.txt</sys:String>
+    <sys:String x:Key="L.HostsHint">For zwift-offline Virtual Hosts — maps us-or-rly101.zwift.com and secure.zwift.com (do not include cdn.zwift.com).</sys:String>
+    <sys:String x:Key="L.HostsIpTip">LAN IP of the zoffline server, e.g. 192.168.1.100</sys:String>
+    <sys:String x:Key="L.Generate">Generate</sys:String>
+
+    <sys:String x:Key="L.Start">Start patching</sys:String>
+    <sys:String x:Key="L.Cancel">Cancel</sys:String>
+
+    <sys:String x:Key="L.Steps">Steps</sys:String>
+    <sys:String x:Key="L.InstallExisting">Install last build</sys:String>
+    <sys:String x:Key="L.ClearLog">Clear log</sys:String>
+    <sys:String x:Key="L.Log">Log</sys:String>
+    <sys:String x:Key="L.Copy">Copy</sys:String>
+    <sys:String x:Key="L.ToolFolder">Tools folder</sys:String>
+    <sys:String x:Key="L.Step1">Locate APK</sys:String>
+    <sys:String x:Key="L.Step2">Pull locally</sys:String>
+    <sys:String x:Key="L.Step3">Decompile</sys:String>
+    <sys:String x:Key="L.Step4">Edit remote config</sys:String>
+    <sys:String x:Key="L.Step5">Rebuild</sys:String>
+    <sys:String x:Key="L.Step6">Unpin &amp; sign</sys:String>
+    <sys:String x:Key="L.Step7">Install</sys:String>
+    <sys:String x:Key="L.StateRunning">Running</sys:String>
+    <sys:String x:Key="L.StateDone">Done</sys:String>
+    <sys:String x:Key="L.StateFailed">Failed</sys:String>
+    <sys:String x:Key="L.StateSkipped">Skipped</sys:String>
+    <sys:String x:Key="L.StatePending">Pending</sys:String>
+
+    <sys:String x:Key="L.Legal">Zwift is a trademark of Zwift, Inc. This tool is not affiliated with Zwift; patches are for self-hosted zwift-offline servers only.</sys:String>
+    <sys:String x:Key="L.Brand">zoffline companion patcher · </sys:String>
+
+    <sys:String x:Key="L.LogStarted">Zwift Companion Patcher {0} started</sys:String>
+    <sys:String x:Key="L.StatusPreparing">Preparing toolchain…</sys:String>
+    <sys:String x:Key="L.StatusCancelled">Cancelled</sys:String>
+    <sys:String x:Key="L.StatusToolsFailed">Toolchain setup failed</sys:String>
+    <sys:String x:Key="L.StatusPatching">Patching…</sys:String>
+    <sys:String x:Key="L.StatusDoneInstalled">Done — installed on device</sys:String>
+    <sys:String x:Key="L.StatusDoneApk">Done — APK generated</sys:String>
+    <sys:String x:Key="L.StatusFailedWith">Failed: {0}</sys:String>
+    <sys:String x:Key="L.StatusFailed">Failed</sys:String>
+    <sys:String x:Key="L.StatusInstalling">Installing…</sys:String>
+    <sys:String x:Key="L.StatusInstalled">Installed</sys:String>
+    <sys:String x:Key="L.StatusInstallFailed">Install failed</sys:String>
+    <sys:String x:Key="L.StatusLogCopied">Log copied to clipboard</sys:String>
+
+    <sys:String x:Key="L.StatusReady">Ready</sys:String>
+    <sys:String x:Key="L.ToolsNotChecked">Toolchain not checked yet</sys:String>
+    <sys:String x:Key="L.MissingTools">Missing: {0}</sys:String>
+    <sys:String x:Key="L.DlgApk">Select Zwift Companion APK</sys:String>
+    <sys:String x:Key="L.DlgCert">Select certificate to inject (PEM with private key and cert)</sys:String>
+    <sys:String x:Key="L.DlgOutput">Select output folder</sys:String>
+    <sys:String x:Key="L.FatalPrefix">Something went wrong: </sys:String>
+</ResourceDictionary>

@@ -16,6 +16,7 @@ public sealed class AppSettings
     public string? CustomCertPath { get; set; }
     public string? LastDeviceSerial { get; set; }
     public string ZofflineIp { get; set; } = "192.168.1.100";
+    public string Language { get; set; } = L10n.DefaultCode;
 
     [JsonIgnore]
     public bool UseCustomCert => !string.IsNullOrWhiteSpace(CustomCertPath) && File.Exists(CustomCertPath);

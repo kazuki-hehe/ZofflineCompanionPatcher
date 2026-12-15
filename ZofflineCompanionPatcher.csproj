@@ -9,8 +9,8 @@
     <RootNamespace>ZofflineCompanionPatcher</RootNamespace>
     <AssemblyName>ZofflineCompanionPatcher</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.3.2</Version>
-    <FileVersion>1.3.2.0</FileVersion>
+    <Version>1.3.3</Version>
+    <FileVersion>1.3.3.0</FileVersion>
     <AssemblyTitle>Zwift Companion 离线补丁工具</AssemblyTitle>
     <Product>ZofflineCompanionPatcher</Product>
     <Company>浅墨殇影</Company>

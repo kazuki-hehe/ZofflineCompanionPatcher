@@ -1,0 +1,104 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="L.AppTitle">Zwift Companion パッチツール</sys:String>
+    <sys:String x:Key="L.Tagline">zwift-offline 用のパッチ済み Companion APK をワンクリック生成</sys:String>
+    <sys:String x:Key="L.Author">浅墨殇影</sys:String>
+    <sys:String x:Key="L.Language">言語</sys:String>
+
+    <sys:String x:Key="L.Tools">ツールチェーン</sys:String>
+    <sys:String x:Key="L.PrepareRepair">準備 / 修復</sys:String>
+    <sys:String x:Key="L.ToolsReady">ツールチェーン準備完了</sys:String>
+    <sys:String x:Key="L.ToolsIncomplete">ツールチェーン不足</sys:String>
+    <sys:String x:Key="L.ToolJava">Java ランタイム</sys:String>
+    <sys:String x:Key="L.ToolJavaHint">Apktool と apk-mitm には JRE が必要（Temurin 17 を自動取得可）</sys:String>
+    <sys:String x:Key="L.ToolApktoolHint">APK の逆コンパイル / 再ビルド</sys:String>
+    <sys:String x:Key="L.ToolNode">Node.js</sys:String>
+    <sys:String x:Key="L.ToolNodeHint">apk-mitm の実行環境</sys:String>
+    <sys:String x:Key="L.ToolApkMitmHint">証明書ピン留め解除 + 自己署名証明書の注入</sys:String>
+    <sys:String x:Key="L.ToolAdb">Android Platform-Tools</sys:String>
+    <sys:String x:Key="L.ToolAdbHint">端末の読み取りと APK のインストール</sys:String>
+    <sys:String x:Key="L.JavaMissing">Java が見つかりません（JRE 8+ が必要）</sys:String>
+    <sys:String x:Key="L.Found">検出済み</sys:String>
+    <sys:String x:Key="L.NotDownloaded">未ダウンロード</sys:String>
+    <sys:String x:Key="L.ApktoolMismatch">Apktool（バージョン不一致、{0} に更新します）</sys:String>
+    <sys:String x:Key="L.NodeMissing">Node.js が見つかりません</sys:String>
+    <sys:String x:Key="L.NotInstalled">未インストール</sys:String>
+    <sys:String x:Key="L.AdbMissing">adb が見つかりません</sys:String>
+
+    <sys:String x:Key="L.Device">端末と入力元</sys:String>
+    <sys:String x:Key="L.Refresh">更新</sys:String>
+    <sys:String x:Key="L.DeviceHint">USB で接続 → 開発者向けオプションで USB デバッグを有効化 → 端末側で許可</sys:String>
+    <sys:String x:Key="L.FromDevice">接続中の端末から取得（推奨）</sys:String>
+    <sys:String x:Key="L.UseLocalApk">ローカル APK を使う</sys:String>
+    <sys:String x:Key="L.Browse">参照</sys:String>
+    <sys:String x:Key="L.LocalApkTip">端末から書き出した Zwift Companion APK を選択</sys:String>
+    <sys:String x:Key="L.BundleId">パッケージ名</sys:String>
+
+    <sys:String x:Key="L.Patch">パッチオプション</sys:String>
+    <sys:String x:Key="L.PatchFitness">オフスクリーン走行ビューを有効化（react_native_fitness_view → true）</sys:String>
+    <sys:String x:Key="L.PatchKeepIntermediate">中間ファイルを保持（逆コンパイル済みフォルダ、調査用）</sys:String>
+    <sys:String x:Key="L.PatchAutoInstall">完了後に端末へ自動インストール（adb install）</sys:String>
+    <sys:String x:Key="L.PatchUninstall">先に元のアプリを削除（署名が異なる場合に必須、アプリデータは消去）</sys:String>
+    <sys:String x:Key="L.PatchCert">注入する証明書</sys:String>
+    <sys:String x:Key="L.Choose">選択</sys:String>
+    <sys:String x:Key="L.Default">既定</sys:String>
+    <sys:String x:Key="L.CertBuiltin">内蔵 cert-zwift-com.pem（*.zwift.com 自己署名）</sys:String>
+
+    <sys:String x:Key="L.Output">出力フォルダー</sys:String>
+    <sys:String x:Key="L.Open">開く</sys:String>
+    <sys:String x:Key="L.OutputHint">出力：zca-patched-バージョン-時刻.apk と zca-patched.apk のコピー</sys:String>
+
+    <sys:String x:Key="L.Hosts">追加：hosts.txt を生成</sys:String>
+    <sys:String x:Key="L.HostsHint">zwift-offline の Virtual Hosts 用。us-or-rly101.zwift.com と secure.zwift.com を指定（cdn.zwift.com は含めない）。</sys:String>
+    <sys:String x:Key="L.HostsIpTip">zoffline サーバーの LAN IP（例 192.168.1.100）</sys:String>
+    <sys:String x:Key="L.Generate">生成</sys:String>
+
+    <sys:String x:Key="L.Start">ワンクリックでパッチ</sys:String>
+    <sys:String x:Key="L.Cancel">キャンセル</sys:String>
+
+    <sys:String x:Key="L.Steps">実行ステップ</sys:String>
+    <sys:String x:Key="L.InstallExisting">前回の成果物をインストール</sys:String>
+    <sys:String x:Key="L.ClearLog">ログを消去</sys:String>
+    <sys:String x:Key="L.Log">実行ログ</sys:String>
+    <sys:String x:Key="L.Copy">コピー</sys:String>
+    <sys:String x:Key="L.ToolFolder">ツールフォルダー</sys:String>
+    <sys:String x:Key="L.Step1">APK を特定</sys:String>
+    <sys:String x:Key="L.Step2">ローカルへ取得</sys:String>
+    <sys:String x:Key="L.Step3">逆コンパイル</sys:String>
+    <sys:String x:Key="L.Step4">リモート設定を変更</sys:String>
+    <sys:String x:Key="L.Step5">再ビルド</sys:String>
+    <sys:String x:Key="L.Step6">ピン留め解除と署名</sys:String>
+    <sys:String x:Key="L.Step7">端末へインストール</sys:String>
+    <sys:String x:Key="L.StateRunning">実行中</sys:String>
+    <sys:String x:Key="L.StateDone">完了</sys:String>
+    <sys:String x:Key="L.StateFailed">失敗</sys:String>
+    <sys:String x:Key="L.StateSkipped">スキップ</sys:String>
+    <sys:String x:Key="L.StatePending">待機</sys:String>
+
+    <sys:String x:Key="L.Legal">Zwift は Zwift, Inc. の商標です。本ツールは同社と無関係で、パッチは自前の zwift-offline サーバー用途のみを想定しています。</sys:String>
+    <sys:String x:Key="L.Brand">zoffline companion patcher · </sys:String>
+
+    <sys:String x:Key="L.LogStarted">Zwift Companion パッチツール {0} を起動しました</sys:String>
+    <sys:String x:Key="L.StatusPreparing">ツールチェーンを準備中…</sys:String>
+    <sys:String x:Key="L.StatusCancelled">キャンセルしました</sys:String>
+    <sys:String x:Key="L.StatusToolsFailed">ツールチェーンの準備に失敗</sys:String>
+    <sys:String x:Key="L.StatusPatching">パッチ適用中…</sys:String>
+    <sys:String x:Key="L.StatusDoneInstalled">完了、端末へインストール済み</sys:String>
+    <sys:String x:Key="L.StatusDoneApk">完了、APK を生成しました</sys:String>
+    <sys:String x:Key="L.StatusFailedWith">失敗：{0}</sys:String>
+    <sys:String x:Key="L.StatusFailed">失敗</sys:String>
+    <sys:String x:Key="L.StatusInstalling">インストール中…</sys:String>
+    <sys:String x:Key="L.StatusInstalled">インストール完了</sys:String>
+    <sys:String x:Key="L.StatusInstallFailed">インストール失敗</sys:String>
+    <sys:String x:Key="L.StatusLogCopied">ログをクリップボードにコピーしました</sys:String>
+
+    <sys:String x:Key="L.StatusReady">準備完了</sys:String>
+    <sys:String x:Key="L.ToolsNotChecked">ツールチェーン未確認</sys:String>
+    <sys:String x:Key="L.MissingTools">不足：{0}</sys:String>
+    <sys:String x:Key="L.DlgApk">Zwift Companion APK を選択</sys:String>
+    <sys:String x:Key="L.DlgCert">注入する証明書を選択（PEM：秘密鍵と証明書の両方を含む）</sys:String>
+    <sys:String x:Key="L.DlgOutput">出力フォルダーを選択</sys:String>
+    <sys:String x:Key="L.FatalPrefix">エラーが発生しました：</sys:String>
+</ResourceDictionary>

@@ -9,16 +9,28 @@ namespace ZofflineCompanionPatcher.ViewModels;
 public sealed class StepViewModel : Mvvm.ObservableObject
 {
     private StepState _state = StepState.Pending;
+    private string _title;
 
     public StepViewModel(int index, string title)
     {
         Index = index;
-        Title = title;
+        _title = title;
     }
 
     public int Index { get; }
     public string Number => (Index + 1).ToString("00");
-    public string Title { get; }
+
+    public string Title
+    {
+        get => _title;
+        set => SetProperty(ref _title, value);
+    }
+
+    public void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(StateText));
+    }
 
     public StepState State
     {
@@ -43,11 +55,11 @@ public sealed class StepViewModel : Mvvm.ObservableObject
 
     public string StateText => State switch
     {
-        StepState.Running => "进行中",
-        StepState.Done => "完成",
-        StepState.Failed => "失败",
-        StepState.Skipped => "跳过",
-        _ => "等待"
+        StepState.Running => L10n.T("L.StateRunning"),
+        StepState.Done => L10n.T("L.StateDone"),
+        StepState.Failed => L10n.T("L.StateFailed"),
+        StepState.Skipped => L10n.T("L.StateSkipped"),
+        _ => L10n.T("L.StatePending")
     };
 }
 
@@ -55,17 +67,35 @@ public sealed class ToolViewModel : Mvvm.ObservableObject
 {
     private bool _ready;
     private string _detail = string.Empty;
+    private string _name;
+    private string _hint;
 
     public ToolViewModel(string key, string name, string hint)
     {
         Key = key;
-        Name = name;
-        Hint = hint;
+        _name = name;
+        _hint = hint;
     }
 
     public string Key { get; }
-    public string Name { get; }
-    public string Hint { get; }
+
+    public string Name
+    {
+        get => _name;
+        set => SetProperty(ref _name, value);
+    }
+
+    public string Hint
+    {
+        get => _hint;
+        set => SetProperty(ref _hint, value);
+    }
+
+    public void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(Name));
+        OnPropertyChanged(nameof(Hint));
+    }
 
     public bool Ready
     {

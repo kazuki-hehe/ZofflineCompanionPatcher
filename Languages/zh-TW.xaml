@@ -1,0 +1,104 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:String x:Key="L.AppTitle">Zwift Companion 離線補丁工具</sys:String>
+    <sys:String x:Key="L.Tagline">為 zwift-offline 一鍵產生已打補丁的 Companion APK</sys:String>
+    <sys:String x:Key="L.Author">淺墨殤影</sys:String>
+    <sys:String x:Key="L.Language">語言</sys:String>
+
+    <sys:String x:Key="L.Tools">工具鏈</sys:String>
+    <sys:String x:Key="L.PrepareRepair">準備 / 修復</sys:String>
+    <sys:String x:Key="L.ToolsReady">工具鏈就緒</sys:String>
+    <sys:String x:Key="L.ToolsIncomplete">工具鏈不完整</sys:String>
+    <sys:String x:Key="L.ToolJava">Java 執行環境</sys:String>
+    <sys:String x:Key="L.ToolJavaHint">Apktool 與 apk-mitm 需要 JRE，可自動下載 Temurin 17</sys:String>
+    <sys:String x:Key="L.ToolApktoolHint">反編譯 / 重新打包 APK</sys:String>
+    <sys:String x:Key="L.ToolNode">Node.js</sys:String>
+    <sys:String x:Key="L.ToolNodeHint">apk-mitm 的執行環境</sys:String>
+    <sys:String x:Key="L.ToolApkMitmHint">移除憑證固定 + 注入自簽憑證</sys:String>
+    <sys:String x:Key="L.ToolAdb">Android Platform-Tools</sys:String>
+    <sys:String x:Key="L.ToolAdbHint">讀取裝置並安裝 APK</sys:String>
+    <sys:String x:Key="L.JavaMissing">未找到 Java（Apktool / apk-mitm 依賴 JRE 8+）</sys:String>
+    <sys:String x:Key="L.Found">已找到</sys:String>
+    <sys:String x:Key="L.NotDownloaded">未下載</sys:String>
+    <sys:String x:Key="L.ApktoolMismatch">Apktool（版本不符，將自動更新至 {0}）</sys:String>
+    <sys:String x:Key="L.NodeMissing">未找到 Node.js</sys:String>
+    <sys:String x:Key="L.NotInstalled">未安裝</sys:String>
+    <sys:String x:Key="L.AdbMissing">未找到 adb</sys:String>
+
+    <sys:String x:Key="L.Device">裝置與資料來源</sys:String>
+    <sys:String x:Key="L.Refresh">重新整理</sys:String>
+    <sys:String x:Key="L.DeviceHint">USB 連接手機 → 開發人員選項開啟 USB 偵錯 → 手機端允許授權</sys:String>
+    <sys:String x:Key="L.FromDevice">從已連線裝置直接提取（建議）</sys:String>
+    <sys:String x:Key="L.UseLocalApk">使用本機 APK 檔案</sys:String>
+    <sys:String x:Key="L.Browse">瀏覽</sys:String>
+    <sys:String x:Key="L.LocalApkTip">選擇已從手機匯出的 Zwift Companion APK</sys:String>
+    <sys:String x:Key="L.BundleId">套件名稱</sys:String>
+
+    <sys:String x:Key="L.Patch">補丁選項</sys:String>
+    <sys:String x:Key="L.PatchFitness">啟用離屏騎乘檢視（react_native_fitness_view → true）</sys:String>
+    <sys:String x:Key="L.PatchKeepIntermediate">保留中間檔案（反編譯目錄，便於排查）</sys:String>
+    <sys:String x:Key="L.PatchAutoInstall">完成後自動安裝到裝置（adb install）</sys:String>
+    <sys:String x:Key="L.PatchUninstall">安裝前先解除安裝原版（簽章不同時必須，會清除應用程式資料）</sys:String>
+    <sys:String x:Key="L.PatchCert">注入憑證</sys:String>
+    <sys:String x:Key="L.Choose">選擇</sys:String>
+    <sys:String x:Key="L.Default">預設</sys:String>
+    <sys:String x:Key="L.CertBuiltin">內建 cert-zwift-com.pem（*.zwift.com 自簽憑證）</sys:String>
+
+    <sys:String x:Key="L.Output">輸出目錄</sys:String>
+    <sys:String x:Key="L.Open">開啟</sys:String>
+    <sys:String x:Key="L.OutputHint">產物：zca-patched-版本-時間.apk，並保留 zca-patched.apk 副本</sys:String>
+
+    <sys:String x:Key="L.Hosts">附加：產生 hosts.txt</sys:String>
+    <sys:String x:Key="L.HostsHint">供 zwift-offline 的 Virtual Hosts 使用，對應 us-or-rly101.zwift.com 與 secure.zwift.com（請勿包含 cdn.zwift.com）。</sys:String>
+    <sys:String x:Key="L.HostsIpTip">zoffline 伺服器的區域網路 IP，例如 192.168.1.100</sys:String>
+    <sys:String x:Key="L.Generate">產生</sys:String>
+
+    <sys:String x:Key="L.Start">開始一鍵打補丁</sys:String>
+    <sys:String x:Key="L.Cancel">取消</sys:String>
+
+    <sys:String x:Key="L.Steps">執行步驟</sys:String>
+    <sys:String x:Key="L.InstallExisting">安裝既有產物</sys:String>
+    <sys:String x:Key="L.ClearLog">清除日誌</sys:String>
+    <sys:String x:Key="L.Log">執行日誌</sys:String>
+    <sys:String x:Key="L.Copy">複製</sys:String>
+    <sys:String x:Key="L.ToolFolder">工具目錄</sys:String>
+    <sys:String x:Key="L.Step1">定位 APK</sys:String>
+    <sys:String x:Key="L.Step2">提取到本機</sys:String>
+    <sys:String x:Key="L.Step3">反編譯</sys:String>
+    <sys:String x:Key="L.Step4">修改離屏設定</sys:String>
+    <sys:String x:Key="L.Step5">重新打包</sys:String>
+    <sys:String x:Key="L.Step6">解除固定並簽章</sys:String>
+    <sys:String x:Key="L.Step7">安裝到裝置</sys:String>
+    <sys:String x:Key="L.StateRunning">進行中</sys:String>
+    <sys:String x:Key="L.StateDone">完成</sys:String>
+    <sys:String x:Key="L.StateFailed">失敗</sys:String>
+    <sys:String x:Key="L.StateSkipped">略過</sys:String>
+    <sys:String x:Key="L.StatePending">等待</sys:String>
+
+    <sys:String x:Key="L.Legal">Zwift 是 Zwift, Inc. 的商標，本工具與其無任何關聯；補丁僅供 zwift-offline 自建伺服器使用。</sys:String>
+    <sys:String x:Key="L.Brand">zoffline companion patcher · </sys:String>
+
+    <sys:String x:Key="L.LogStarted">Zwift Companion 離線補丁工具 {0} 已啟動</sys:String>
+    <sys:String x:Key="L.StatusPreparing">準備工具鏈…</sys:String>
+    <sys:String x:Key="L.StatusCancelled">已取消</sys:String>
+    <sys:String x:Key="L.StatusToolsFailed">工具鏈準備失敗</sys:String>
+    <sys:String x:Key="L.StatusPatching">正在打補丁…</sys:String>
+    <sys:String x:Key="L.StatusDoneInstalled">完成，已安裝到裝置</sys:String>
+    <sys:String x:Key="L.StatusDoneApk">完成，APK 已產生</sys:String>
+    <sys:String x:Key="L.StatusFailedWith">失敗：{0}</sys:String>
+    <sys:String x:Key="L.StatusFailed">失敗</sys:String>
+    <sys:String x:Key="L.StatusInstalling">安裝中…</sys:String>
+    <sys:String x:Key="L.StatusInstalled">安裝完成</sys:String>
+    <sys:String x:Key="L.StatusInstallFailed">安裝失敗</sys:String>
+    <sys:String x:Key="L.StatusLogCopied">日誌已複製到剪貼簿</sys:String>
+
+    <sys:String x:Key="L.StatusReady">就緒</sys:String>
+    <sys:String x:Key="L.ToolsNotChecked">工具鏈尚未檢測</sys:String>
+    <sys:String x:Key="L.MissingTools">缺少：{0}</sys:String>
+    <sys:String x:Key="L.DlgApk">選擇 Zwift Companion APK</sys:String>
+    <sys:String x:Key="L.DlgCert">選擇要注入的憑證（PEM：需同時包含私鑰與憑證）</sys:String>
+    <sys:String x:Key="L.DlgOutput">選擇輸出目錄</sys:String>
+    <sys:String x:Key="L.FatalPrefix">程式發生錯誤：</sys:String>
+</ResourceDictionary>

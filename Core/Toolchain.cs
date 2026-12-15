@@ -1,4 +1,4 @@
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Net.Http;
 
 namespace ZofflineCompanionPatcher.Core;
@@ -65,29 +65,29 @@ public sealed class Toolchain
 
         // Java
         var java = File.Exists(JreJavaPath) ? JreJavaPath : FindOnPath("java.exe");
-        var javaDetail = "未找到 Java（Apktool / apk-mitm 依赖 JRE 8+）";
+        var javaDetail = L10n.T("L.JavaMissing");
         if (java != null)
         {
             var version = await ProcessRunner.CaptureAsync(java, new[] { "-version" }, null, ct);
             var match = System.Text.RegularExpressions.Regex.Match(version, @"(\d+(\.\d+)+[^\s""]*)");
-            javaDetail = match.Success ? "Java " + match.Value : "已找到";
+            javaDetail = match.Success ? "Java " + match.Value : L10n.T("L.Found");
             if (version.Contains("LTS")) javaDetail += " (LTS)";
         }
         list.Add(new ToolStatus
         {
             Key = "java",
-            Name = "Java 运行时",
+            Name = L10n.T("L.ToolJava"),
             Ready = java != null,
             Detail = javaDetail,
             Path = java,
-            Hint = "Apktool 与 apk-mitm 需要 JRE，可自动下载 Temurin 17"
+            Hint = L10n.T("L.ToolJavaHint")
         });
 
         // Apktool
         var jar = HasCurrentApktool() ? ApktoolJarPath : null;
         var apktoolDetail = !File.Exists(ApktoolJarPath)
-            ? "未下载"
-            : (jar != null ? $"Apktool {ApktoolVersion}" : $"Apktool（版本不匹配，将自动更新至 {ApktoolVersion}）");
+            ? L10n.T("L.NotDownloaded")
+            : (jar != null ? $"Apktool {ApktoolVersion}" : L10n.F("L.ApktoolMismatch", ApktoolVersion));
         list.Add(new ToolStatus
         {
             Key = "apktool",
@@ -95,16 +95,16 @@ public sealed class Toolchain
             Ready = jar != null,
             Detail = apktoolDetail,
             Path = jar,
-            Hint = "反编译 / 回编译 APK"
+            Hint = L10n.T("L.ToolApktoolHint")
         });
 
         // Node
         var node = File.Exists(NodeExePath) ? NodeExePath : FindOnPath("node.exe");
-        var nodeDetail = "未找到 Node.js";
+        var nodeDetail = L10n.T("L.NodeMissing");
         if (node != null)
         {
             var v = await ProcessRunner.CaptureAsync(node, new[] { "--version" }, null, ct);
-            nodeDetail = string.IsNullOrWhiteSpace(v) ? "已找到" : $"Node {v.Trim()}";
+            nodeDetail = string.IsNullOrWhiteSpace(v) ? L10n.T("L.Found") : $"Node {v.Trim()}";
         }
         list.Add(new ToolStatus
         {
@@ -113,7 +113,7 @@ public sealed class Toolchain
             Ready = node != null,
             Detail = nodeDetail,
             Path = node,
-            Hint = "apk-mitm 的运行环境"
+            Hint = L10n.T("L.ToolNodeHint")
         });
 
         // apk-mitm
@@ -123,28 +123,28 @@ public sealed class Toolchain
             Key = "apkmitm",
             Name = "apk-mitm",
             Ready = mitm != null,
-            Detail = mitm == null ? "未安装" : $"apk-mitm {ApkMitmVersion}",
+            Detail = mitm == null ? L10n.T("L.NotInstalled") : $"apk-mitm {ApkMitmVersion}",
             Path = mitm,
-            Hint = "去证书固定 + 注入自签证书"
+            Hint = L10n.T("L.ToolApkMitmHint")
         });
 
         // adb
         var adb = File.Exists(AdbExePath) ? AdbExePath : FindOnPath("adb.exe");
-        var adbDetail = "未找到 adb";
+        var adbDetail = L10n.T("L.AdbMissing");
         if (adb != null)
         {
             var v = await ProcessRunner.CaptureAsync(adb, new[] { "version" }, null, ct);
             var line = v.Split('\n').Select(x => x.Trim()).FirstOrDefault(x => x.StartsWith("Version", StringComparison.OrdinalIgnoreCase));
-            adbDetail = string.IsNullOrEmpty(line) ? "已找到" : line;
+            adbDetail = string.IsNullOrEmpty(line) ? L10n.T("L.Found") : line;
         }
         list.Add(new ToolStatus
         {
             Key = "adb",
-            Name = "Android Platform-Tools",
+            Name = L10n.T("L.ToolAdb"),
             Ready = adb != null,
             Detail = adbDetail,
             Path = adb,
-            Hint = "读取设备并安装 APK"
+            Hint = L10n.T("L.ToolAdbHint")
         });
 
         AdbPath = adb;

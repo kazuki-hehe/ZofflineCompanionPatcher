@@ -31,6 +31,8 @@ public partial class App : Application
             return;
         }
 
+        L10n.Apply(AppSettings.Load().Language);
+
         var window = new MainWindow();
         MainWindow = window;
         window.Show();
@@ -115,7 +117,7 @@ public partial class App : Application
     {
         try
         {
-            MessageBox.Show("程序遇到错误：\n\n" + ex.Message, "Zwift Companion 离线补丁工具",
+            MessageBox.Show(L10n.T("L.FatalPrefix") + ex.Message, L10n.T("L.AppTitle"),
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
         catch

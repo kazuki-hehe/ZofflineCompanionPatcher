@@ -2,9 +2,16 @@
 
 一键为 [zwift-offline](https://github.com/zoffline/zwift-offline) 生成已打补丁的 **Zwift Companion (Android)** APK。
 
-C# + WPF / .NET 8 · Windows x64 · 内置工具链，离线可用。
+C# + WPF / .NET 8 · Windows x64 · 内置工具链，离线可用 · 简体中文 / 繁體中文 / English / 日本語
 
 ![界面](docs/screenshot.png)
+
+<details>
+<summary>English UI</summary>
+
+![English UI](docs/screenshot-en.png)
+
+</details>
 
 ## 流水线
 
@@ -28,6 +35,7 @@ adb 取包 → apktool d → 改 react_native_fitness_view: false → true
 ## 使用
 
 1. 运行 `ZofflineCompanionPatcher.exe`，首次点「准备 / 修复」等工具链就绪。
+2. 右上角可切换界面语言，选择会记住。
 2. 手机开启 USB 调试并连接，点「刷新」选择设备；也可直接用本地 APK。
 3. 点「开始一键打补丁」。产物：`zca-patched.apk` 与带版本号的副本。
 4. 勾选「完成后自动安装到设备」可直接装回手机（签名不同，会先卸载原版）。
